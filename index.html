@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smoth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kova — Everyday Insulated Drinkware, Mugs &amp; Hydration</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FAF8F5',
+              100: '#F2EFE9',
+              200: '#E5DFD5',
+            },
+            espresso: {
+              800: '#292524',
+              900: '#1C1917',
+            },
+            terracotta: {
+              500: '#C85A32',
+              600: '#B34D28',
+              700: '#943D1E',
+            },
+            sage: {
+              500: '#4A6B5D',
+              600: '#3B574B',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .bottle-transition {
+      transition: fill 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .bottle-float {
+      animation: subtleFloat 5.5s ease-in-out infinite;
+    }
+    /* Custom subtle scrollbar for cart drawer */
+    .cart-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .cart-scroll::-webkit-scrollbar-thumb {
+      background-color: #D6CFC4;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-cream-50 text-espresso-900 font-sans antialiased selection:bg-terracotta-500 selection:text-white overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP PROMO ANNOUNCEMENT BAR & STICKY NAVIGATION HEADER              -->
+  <!-- ===================================================================== -->
+  <div class="bg-espresso-900 text-cream-50 text-xs sm:text-[13px] font-medium py-2.5 px-4 text-center tracking-wide">
+    <span>Free standard shipping on orders over $50</span>
+    <span class="mx-2 text-stone-500">&bull;</span>
+    <span class="text-cream-100">30-day everyday trial</span>
+  </div>
+
+  <header class="sticky top-0 z-40 w-full bg-cream-50/92 backdrop-blur-md border-b border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Brand Logo: Kova -->
+        <a href="#" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 rounded-xl p-1">
+          <div class="w-9 h-9 rounded-xl bg-espresso-900 text-cream-50 flex items-center justify-center shadow-xs group-hover:bg-terracotta-500 transition-colors duration-200">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 6h10l-1 13a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2L7 6z" />
+              <path d="M6 6h12" />
+              <path d="M9 3h6v3H9z" />
+            </svg>
+          </div>
+          <span class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-espresso-900">Kova</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
+          <a href="#lineup" onclick="filterCatalog('all')" class="text-sm font-medium text-stone-600 hover:text-espresso-900 transition-colors">Shop All</a>
+          <a href="#lineup" onclick="filterCatalog('bestsellers')" class="text-sm font-medium text-stone-600 hover:text-espresso-900 transition-colors">Best Sellers</a>
+          <a href="#lineup" onclick="filterCatalog('bundles')" class="text-sm font-medium text-stone-600 hover:text-espresso-900 transition-colors">Everyday Kits</a>
+          <a href="#story" class="text-sm font-medium text-stone-600 hover:text-espresso-900 transition-colors">Our Story</a>
+          <a href="#reviews" class="text-sm font-medium text-stone-600 hover:text-espresso-900 transition-colors">Reviews</a>
+        </nav>
+
+        <!-- Right Controls: Shopping Bag Button & Mobile Hamburger -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Shopping Bag Trigger -->
+          <button
+            type="button"
+            onclick="toggleCartDrawer(true)"
+            aria-label="Open shopping bag"
+            class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200/80 border border-cream-200 text-espresso-900 text-sm font-semibold transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-espresso-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline">Bag</span>
+            <span
+              id="header-cart-badge"
+              class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-espresso-900 text-cream-50 text-xs font-bold"
+            >
+              0
+            </span>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Toggle navigation menu"
+            class="lg:hidden p-2.5 rounded-xl text-espresso-900 hover:bg-cream-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 transition-colors"
+          >
+            <svg id="icon-menu-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-menu-close" class="hidden w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-cream-50 border-b border-cream-200 px-4 pt-3 pb-6 space-y-1.5 shadow-lg">
+      <a href="#lineup" onclick="filterCatalog('all'); toggleMobileMenu(true);" class="block px-3.5 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-cream-100 hover:text-espresso-900">Shop All</a>
+      <a href="#lineup" onclick="filterCatalog('bestsellers'); toggleMobileMenu(true);" class="block px-3.5 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-cream-100 hover:text-espresso-900">Best Sellers</a>
+      <a href="#lineup" onclick="filterCatalog('bundles'); toggleMobileMenu(true);" class="block px-3.5 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-cream-100 hover:text-espresso-900">Everyday Kits</a>
+      <a href="#story" onclick="toggleMobileMenu(true);" class="block px-3.5 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-cream-100 hover:text-espresso-900">Our Story</a>
+      <a href="#reviews" onclick="toggleMobileMenu(true);" class="block px-3.5 py-2.5 rounded-xl text-base font-medium text-stone-700 hover:bg-cream-100 hover:text-espresso-900">Reviews</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION & INTERACTIVE FLAGSHIP TUMBLER SHOWCASE               -->
+    <!-- ===================================================================== -->
+    <section class="relative pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-18 lg:pb-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Left Column: Editorial Headline, Subheadline, CTAs & Trust Pill -->
+          <div class="lg:col-span-6 text-center lg:text-left">
+            <!-- Customer Trust Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-100 border border-cream-200 text-espresso-900 text-xs sm:text-sm font-semibold mb-6">
+              <span class="flex items-center text-amber-500" aria-hidden="true">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </span>
+              <span>4.9/5 rating across 6,800+ daily buyers</span>
+            </div>
+
+            <!-- Editorial Headline -->
+            <h1 class="font-display text-[clamp(2.35rem,4.8vw,3.85rem)] font-extrabold tracking-tight text-espresso-900 leading-[1.08] mb-6">
+              Everyday drinkware built for the way you <span class="text-terracotta-500">actually move.</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-[clamp(1.05rem,1.7vw,1.18rem)] text-stone-600 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+              From 7 AM commuter pour-overs to afternoon gym sessions and desk hydration, Kova pairs leak-resistant engineering with tactile, long-lasting finishes.
+            </p>
+
+            <!-- Dual CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 max-w-md sm:max-w-none mx-auto lg:mx-0">
+              <a
+                href="#lineup"
+                onclick="filterCatalog('all')"
+                class="inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-semibold text-white bg-espresso-900 hover:bg-terracotta-500 rounded-2xl shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
+              >
+                <span>Shop Best Sellers</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+
+              <a
+                href="#lineup"
+                onclick="filterCatalog('bundles')"
+                class="inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-semibold text-espresso-900 bg-cream-100 hover:bg-cream-200/80 border border-cream-200 rounded-2xl transition-all duration-200"
+              >
+                <span>Explore Bundles</span>
+              </a>
+            </div>
+
+            <!-- Everyday Guarantees -->
+            <div class="mt-8 pt-6 border-t border-cream-200 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-stone-600">
+              <span class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-sage-500"></span>
+                18/8 Food-Grade Steel
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-terracotta-500"></span>
+                Cup-Holder Tapered
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-espresso-900"></span>
+                Lifetime Guarantee
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Flagship Tumbler Showcase Card -->
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl bg-cream-100 border border-cream-200 p-6 sm:p-8 shadow-xl shadow-stone-900/5 relative">
+              
+              <!-- Top Badges -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-cream-200 text-espresso-900 text-xs font-bold tracking-wide uppercase">
+                  <span id="hero-finish-dot" class="w-2.5 h-2.5 rounded-full bg-[#4A6B5D]"></span>
+                  <span id="hero-finish-label">Sage Green</span>
+                </span>
+
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-espresso-900 text-cream-50 text-xs font-semibold">
+                  Flagship &bull; 24 oz
+                </span>
+              </div>
+
+              <!-- Custom Illustrated Inline SVG Insulated Tumbler -->
+              <div class="relative flex items-center justify-center py-6 sm:py-8 rounded-2xl bg-gradient-to-b from-cream-50 to-white border border-cream-200/80 overflow-hidden">
+                <div aria-hidden="true" class="absolute bottom-5 w-36 h-4 rounded-full bg-stone-900/15 blur-md"></div>
+
+                <svg
+                  class="w-44 h-68 sm:w-52 sm:h-76 bottle-float drop-shadow-md"
+                  viewBox="0 0 220 340"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
+                  aria-label="Kova Everyday Tumbler 24 oz"
+                >
+                  <defs>
+                    <linearGradient id="heroCylinderShade" x1="45" y1="0" x2="175" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#000000" stop-opacity="0.14" />
+                      <stop offset="26%" stop-color="#FFFFFF" stop-opacity="0.24" />
+                      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.02" />
+                      <stop offset="100%" stop-color="#000000" stop-opacity="0.22" />
+                    </linearGradient>
+                    <linearGradient id="heroSteelRim" x1="50" y1="0" x2="170" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#9CA3AF" />
+                      <stop offset="35%" stop-color="#F3F4F6" />
+                      <stop offset="70%" stop-color="#D1D5DB" />
+                      <stop offset="100%" stop-color="#6B7280" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Flip Straw & Carry Loop -->
+                  <path d="M148 34H164C172.837 34 180 41.1634 180 50V76C180 84.8366 172.837 92 164 92H154" stroke="#292524" stroke-width="8" stroke-linecap="round" />
+                  <rect x="78" y="18" width="64" height="22" rx="8" fill="#1C1917" />
+                  <rect x="86" y="22" width="22" height="5" rx="2.5" fill="#44403C" />
+                  <rect x="56" y="36" width="108" height="30" rx="10" fill="#292524" />
+                  <rect x="54" y="54" width="112" height="8" rx="4" fill="#44403C" />
+                  <rect x="58" y="66" width="104" height="10" fill="url(#heroSteelRim)" />
+
+                  <!-- Dynamic Powder-Coated Tumbler Body -->
+                  <path
+                    id="hero-tumbler-body"
+                    class="bottle-transition"
+                    d="M56 76H164L159 236C158.6 247 154 256 152 266L149 306C148.4 314 141.8 320 133.8 320H86.2C78.2 320 71.6 314 71 306L68 266C66 256 61.4 247 61 236L56 76Z"
+                    fill="#4A6B5D"
+                  />
+                  <path
+                    d="M56 76H164L159 236C158.6 247 154 256 152 266L149 306C148.4 314 141.8 320 133.8 320H86.2C78.2 320 71.6 314 71 306L68 266C66 256 61.4 247 61 236L56 76Z"
+                    fill="url(#heroCylinderShade)"
+                  />
+
+                  <text
+                    id="hero-tumbler-logo"
+                    x="110"
+                    y="288"
+                    text-anchor="middle"
+                    fill="#FFFFFF"
+                    fill-opacity="0.75"
+                    font-family="Plus Jakarta Sans, Inter, sans-serif"
+                    font-weight="800"
+                    font-size="13"
+                    letter-spacing="3.5"
+                  >
+                    KOVA
+                  </text>
+
+                  <path d="M70.5 304H149.5L149 308C148.4 315.5 142 321 134.5 321H85.5C78 321 71.6 315.5 71 308L70.5 304Z" fill="#1C1917" fill-opacity="0.88" />
+                </svg>
+              </div>
+
+              <!-- Swatch Selector & Quick-Add Action Bar -->
+              <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex flex-col items-center sm:items-start">
+                  <span class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Choose Finish</span>
+                  <div class="flex items-center gap-2.5" role="radiogroup" aria-label="Hero tumbler color options">
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="true"
+                      aria-label="Sage Green"
+                      data-color="#4A6B5D"
+                      data-name="Sage Green"
+                      data-logo="#FFFFFF"
+                      onclick="selectHeroColor(this)"
+                      class="hero-swatch w-8 h-8 rounded-full bg-[#4A6B5D] ring-2 ring-offset-2 ring-espresso-900 scale-110 transition-all cursor-pointer"
+                    ></button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="false"
+                      aria-label="Terracotta Clay"
+                      data-color="#C85A32"
+                      data-name="Terracotta Clay"
+                      data-logo="#FFFFFF"
+                      onclick="selectHeroColor(this)"
+                      class="hero-swatch w-8 h-8 rounded-full bg-[#C85A32] ring-1 ring-stone-300 hover:scale-105 transition-all cursor-pointer"
+                    ></button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="false"
+                      aria-label="Midnight Slate"
+                      data-color="#283544"
+                      data-name="Midnight Slate"
+                      data-logo="#FFFFFF"
+                      onclick="selectHeroColor(this)"
+                      class="hero-swatch w-8 h-8 rounded-full bg-[#283544] ring-1 ring-stone-300 hover:scale-105 transition-all cursor-pointer"
+                    ></button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="false"
+                      aria-label="Sand Cream"
+                      data-color="#E5DDD0"
+                      data-name="Sand Cream"
+                      data-logo="#1C1917"
+                      onclick="selectHeroColor(this)"
+                      class="hero-swatch w-8 h-8 rounded-full bg-[#E5DDD0] ring-1 ring-stone-300 hover:scale-105 transition-all cursor-pointer"
+                    ></button>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="addHeroTumblerToCart()"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+                >
+                  <span>Quick Add — $34</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MULTI-PRODUCT CATALOG GRID ("THE EVERYDAY LINEUP")                 -->
+    <!-- ===================================================================== -->
+    <section id="lineup" class="py-20 sm:py-24 bg-white border-t border-cream-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header & Category Filter Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-terracotta-500 mb-2">
+              Shop the Collection
+            </p>
+            <h2 class="font-display text-[clamp(1.85rem,3.5vw,2.75rem)] font-extrabold tracking-tight text-espresso-900">
+              The Everyday Lineup
+            </h2>
+          </div>
+
+          <!-- Interactive Category Filter Tabs -->
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter products by category">
+            <button
+              type="button"
+              data-filter="all"
+              onclick="filterCatalog('all')"
+              class="catalog-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-espresso-900 text-cream-50 transition-colors cursor-pointer"
+            >
+              All Products (6)
+            </button>
+            <button
+              type="button"
+              data-filter="tumblers"
+              onclick="filterCatalog('tumblers')"
+              class="catalog-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-cream-100 text-stone-700 hover:bg-cream-200/80 transition-colors cursor-pointer"
+            >
+              Tumblers &amp; Bottles
+            </button>
+            <button
+              type="button"
+              data-filter="coffee"
+              onclick="filterCatalog('coffee')"
+              class="catalog-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-cream-100 text-stone-700 hover:bg-cream-200/80 transition-colors cursor-pointer"
+            >
+              Coffee &amp; Tea
+            </button>
+            <button
+              type="button"
+              data-filter="bundles"
+              onclick="filterCatalog('bundles')"
+              class="catalog-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-cream-100 text-stone-700 hover:bg-cream-200/80 transition-colors cursor-pointer"
+            >
+              Bundles
+            </button>
+          </div>
+        </div>
+
+        <!-- 6-Product Responsive Grid (rendered & updated via clean JS) -->
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. CORE ENGINEERING & FEATURES ("BUILT FOR DAILY RITUALS")            -->
+    <!-- ===================================================================== -->
+    <section id="features" class="py-20 sm:py-24 bg-cream-50 border-t border-cream-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-2xl mx-auto text-center mb-14">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-sage-500 mb-2.5">
+            Thoughtful Engineering
+          </p>
+          <h2 class="font-display text-[clamp(1.85rem,3.5vw,2.75rem)] font-extrabold tracking-tight text-espresso-900 leading-tight mb-4">
+            Built for Daily Rituals
+          </h2>
+          <p class="text-base sm:text-lg text-stone-600 leading-relaxed">
+            Every lid, gasket, and double-walled vessel is tested against real commuting, working, and training routines.
+          </p>
+        </div>
+
+        <!-- 4-Column Responsive Feature Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Feature 1 -->
+          <article class="rounded-2xl bg-cream-100/80 border border-cream-200 p-6 sm:p-7 flex flex-col hover:bg-white hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-terracotta-500/15 text-terracotta-500 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-espresso-900 mb-2">
+              Double-Wall Vacuum Insulation
+            </h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Keeps drinks cold up to 24 hours or hot up to 12 hours in typical daily use, with zero exterior condensation rings on your desk.
+            </p>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="rounded-2xl bg-cream-100/80 border border-cream-200 p-6 sm:p-7 flex flex-col hover:bg-white hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-sage-500/15 text-sage-500 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 018 0v4" />
+                <circle cx="12" cy="16" r="1.2" fill="currentColor" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-espresso-900 mb-2">
+              Leak-Resistant Everyday Lids
+            </h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Silicone-gasketed lids designed for backpacks, gym bags, and car cup holders—snap shut with confidence between sips.
+            </p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="rounded-2xl bg-cream-100/80 border border-cream-200 p-6 sm:p-7 flex flex-col hover:bg-white hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-espresso-900 mb-2">
+              Pure-Taste Interior Linings
+            </h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              18/8 food-grade stainless steel and smooth ceramic interiors preserve delicate espresso and citrus notes with zero metallic aftertaste.
+            </p>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="rounded-2xl bg-cream-100/80 border border-cream-200 p-6 sm:p-7 flex flex-col hover:bg-white hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-sky-600/10 text-sky-700 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 4.6L19 9.5l-5.1 1.9L12 16l-1.9-4.6L5 9.5l5.1-1.9L12 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 16l.9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9L18 16z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-espresso-900 mb-2">
+              Easy-Clean &amp; BPA-Free
+            </h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Wide openings fit standard bottle brushes effortlessly, while removable gaskets and top-rack dishwasher-safe parts simplify cleanup.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. BRAND STORY & SUSTAINABILITY SPLIT SECTION                         -->
+    <!-- ===================================================================== -->
+    <section id="story" class="py-20 sm:py-24 bg-white border-t border-cream-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          
+          <!-- Left Column: Visual Material Cutaway & Sustainability Card -->
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl bg-cream-100 border border-cream-200 p-6 sm:p-9 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded-full bg-sage-500 text-white text-xs font-bold uppercase tracking-wider">
+                  4-Layer Anatomy
+                </span>
+                <span class="text-xs font-semibold text-stone-500">90% Recycled 18/8 Steel</span>
+              </div>
+
+              <!-- Custom SVG Material Cutaway Diagram -->
+              <div class="bg-cream-50 rounded-2xl p-6 border border-cream-200">
+                <svg class="w-full h-64" viewBox="0 0 380 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4-layer insulated stainless steel wall cutaway">
+                  <!-- Outer Powder Coat Layer -->
+                  <rect x="30" y="24" width="120" height="172" rx="18" fill="#4A6B5D" />
+                  <!-- Outer Steel Wall -->
+                  <rect x="42" y="34" width="96" height="152" rx="12" fill="#D6D3D1" />
+                  <!-- Vacuum Chamber -->
+                  <rect x="52" y="44" width="76" height="132" rx="8" fill="#1C1917" />
+                  <!-- Copper Thermal Lining -->
+                  <rect x="62" y="54" width="56" height="112" rx="6" fill="#C85A32" />
+                  <!-- Inner Food-Grade 18/8 Steel Core -->
+                  <rect x="68" y="60" width="44" height="100" rx="4" fill="#FAF8F5" />
+
+                  <!-- Callout Pointers -->
+                  <line x1="145" y1="45" x2="188" y2="45" stroke="#1C1917" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <circle cx="145" cy="45" r="3" fill="#4A6B5D" />
+                  <text x="196" y="42" fill="#1C1917" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">1. Matte Powder Coat</text>
+                  <text x="196" y="56" fill="#57534E" font-family="Inter, sans-serif" font-size="10">Sweat-free tactile grip</text>
+
+                  <line x1="125" y1="88" x2="188" y2="88" stroke="#1C1917" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <circle cx="125" cy="88" r="3" fill="#1C1917" />
+                  <text x="196" y="85" fill="#1C1917" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">2. Zero-Air Vacuum Seal</text>
+                  <text x="196" y="99" fill="#57534E" font-family="Inter, sans-serif" font-size="10">Blocks external heat transfer</text>
+
+                  <line x1="115" y1="131" x2="188" y2="131" stroke="#1C1917" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <circle cx="115" cy="131" r="3" fill="#C85A32" />
+                  <text x="196" y="128" fill="#1C1917" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">3. Copper Thermal Shield</text>
+                  <text x="196" y="142" fill="#57534E" font-family="Inter, sans-serif" font-size="10">Reflects radiant temperature</text>
+
+                  <line x1="100" y1="172" x2="188" y2="172" stroke="#1C1917" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <circle cx="100" cy="172" r="3" fill="#78716C" />
+                  <text x="196" y="169" fill="#1C1917" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">4. Electropolished 18/8 Core</text>
+                  <text x="196" y="183" fill="#57534E" font-family="Inter, sans-serif" font-size="10">Pure flavor, zero flavor carryover</text>
+                </svg>
+              </div>
+
+              <!-- Reusable Impact Strip -->
+              <div class="grid grid-cols-3 gap-3 mt-6 text-center">
+                <div class="rounded-2xl bg-white p-3.5 border border-cream-200">
+                  <p class="font-display text-xl sm:text-2xl font-extrabold text-espresso-900">90%</p>
+                  <p class="text-[11px] sm:text-xs text-stone-500 font-medium mt-0.5">Recycled Steel</p>
+                </div>
+                <div class="rounded-2xl bg-white p-3.5 border border-cream-200">
+                  <p class="font-display text-xl sm:text-2xl font-extrabold text-terracotta-500">420+</p>
+                  <p class="text-[11px] sm:text-xs text-stone-500 font-medium mt-0.5">Single-Use Cups Saved/Yr</p>
+                </div>
+                <div class="rounded-2xl bg-white p-3.5 border border-cream-200">
+                  <p class="font-display text-xl sm:text-2xl font-extrabold text-sage-500">100%</p>
+                  <p class="text-[11px] sm:text-xs text-stone-500 font-medium mt-0.5">Plastic-Free Packaging</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Brand Story & Design Philosophy -->
+          <div class="lg:col-span-6 space-y-6">
+            <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-terracotta-500">
+              Our Philosophy
+            </p>
+            <h2 class="font-display text-[clamp(1.85rem,3.5vw,2.75rem)] font-extrabold tracking-tight text-espresso-900 leading-tight">
+              Designed in Small Details, Built for Years.
+            </h2>
+            <p class="text-base sm:text-lg text-stone-600 leading-relaxed">
+              We started Kova after growing tired of choosing between bulky camping jugs that never fit in a car cup holder and fragile travel mugs that leaked onto laptops.
+            </p>
+            <p class="text-base text-stone-600 leading-relaxed">
+              Every Kova piece is crafted from certified 90% post-consumer recycled 18/8 stainless steel, finished in durable powder coats that resist chips and scuffs, and backed by replaceable lids and gaskets—so you never have to throw away a whole bottle over a worn seal.
+            </p>
+
+            <div class="pt-2 space-y-3">
+              <div class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-sage-500/15 text-sage-500 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <p class="text-sm sm:text-base text-stone-700"><strong class="text-espresso-900">Modular Replacement Parts:</strong> Lids, straws, and silicone boots are stocked year-round for easy refresh.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded-full bg-sage-500/15 text-sage-500 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <p class="text-sm sm:text-base text-stone-700"><strong class="text-espresso-900">1% for Clean Waterways:</strong> Every order funds community refill stations and watershed restoration.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. VERIFIED CUSTOMER REVIEWS & SOCIAL PROOF GRID                      -->
+    <!-- ===================================================================== -->
+    <section id="reviews" class="py-20 sm:py-24 bg-cream-50 border-t border-cream-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-terracotta-500 mb-2">
+              Real Daily Routines
+            </p>
+            <h2 class="font-display text-[clamp(1.85rem,3.5vw,2.75rem)] font-extrabold tracking-tight text-espresso-900">
+              Loved by 6,800+ Everyday Buyers
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-cream-200 text-sm font-semibold text-espresso-900">
+            <span class="text-amber-500">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span>4.9 Average Rating</span>
+          </div>
+        </div>
+
+        <!-- 3 Responsive Review Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
+          
+          <!-- Review 1: Commuter -->
+          <article class="rounded-3xl bg-white border border-cream-200 p-7 flex flex-col justify-between shadow-xs">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-amber-500 text-sm tracking-tight" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span class="px-2.5 py-1 rounded-full bg-cream-100 text-stone-700 text-xs font-semibold">
+                  Commuter Ceramic Mug (16 oz)
+                </span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-espresso-900 mb-2">
+                “Tastes like a real café ceramic cup.”
+              </h3>
+              <p class="text-sm text-stone-600 leading-relaxed mb-6">
+                “I used to hate how stainless travel mugs made my oat latte taste metallic. The ceramic lining inside the Commuter Mug keeps my pour-over tasting pure until my 10 AM meeting, and the splash lid never drips in the car.”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-cream-100 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-bold text-espresso-900">Elena M.</p>
+                <p class="text-xs text-stone-500">Daily Train Commuter &bull; Chicago</p>
+              </div>
+              <span class="text-xs font-semibold text-sage-500">Verified Buyer</span>
+            </div>
+          </article>
+
+          <!-- Review 2: Remote Worker -->
+          <article class="rounded-3xl bg-white border border-cream-200 p-7 flex flex-col justify-between shadow-xs">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-amber-500 text-sm tracking-tight" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span class="px-2.5 py-1 rounded-full bg-cream-100 text-stone-700 text-xs font-semibold">
+                  Desk Carafe &amp; Pitcher (40 oz)
+                </span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-espresso-900 mb-2">
+                “Cut my kitchen trips in half while WFH.”
+              </h3>
+              <p class="text-sm text-stone-600 leading-relaxed mb-6">
+                “I fill the 40 oz Desk Carafe with ice water at 8:30 AM and keep it right next to my monitor. Zero condensation rings on my walnut desk, and the ice is still clinking at dinner time.”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-cream-100 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-bold text-espresso-900">Marcus T.</p>
+                <p class="text-xs text-stone-500">Product Designer &bull; Seattle</p>
+              </div>
+              <span class="text-xs font-semibold text-sage-500">Verified Buyer</span>
+            </div>
+          </article>
+
+          <!-- Review 3: Gym-Goer -->
+          <article class="rounded-3xl bg-white border border-cream-200 p-7 flex flex-col justify-between shadow-xs">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-amber-500 text-sm tracking-tight" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span class="px-2.5 py-1 rounded-full bg-cream-100 text-stone-700 text-xs font-semibold">
+                  Trail &amp; Gym Bottle (32 oz)
+                </span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-espresso-900 mb-2">
+                “Survives gym floors and hot car trunks.”
+              </h3>
+              <p class="text-sm text-stone-600 leading-relaxed mb-6">
+                “The powder coat grip doesn’t slip even with sweaty hands after lifting, and the wide mouth makes adding ice cubes and electrolytes super easy. Toss it straight in my duffel bag without a second thought.”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-cream-100 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-bold text-espresso-900">Devon K.</p>
+                <p class="text-xs text-stone-500">Strength Coach &bull; Austin</p>
+              </div>
+              <span class="text-xs font-semibold text-sage-500">Verified Buyer</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. FAQ ACCORDION SECTION                                              -->
+    <!-- ===================================================================== -->
+    <section id="faq" class="py-20 sm:py-24 bg-white border-t border-cream-200">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-12">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-sage-500 mb-2">
+            Helpful Details
+          </p>
+          <h2 class="font-display text-[clamp(1.85rem,3.5vw,2.5rem)] font-extrabold tracking-tight text-espresso-900">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div class="space-y-3.5" id="faq-container">
+          
+          <!-- FAQ 1 -->
+          <div class="rounded-2xl bg-cream-50 border border-cream-200 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleFaq(0)"
+              aria-expanded="true"
+              class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-display font-bold text-base sm:text-lg text-espresso-900 hover:bg-cream-100/70 transition-colors cursor-pointer"
+            >
+              <span>Are Kova tumblers, mugs, and lids dishwasher-safe?</span>
+              <svg class="faq-chevron w-5 h-5 text-stone-500 shrink-0 rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-panel px-6 pb-5 text-sm sm:text-base text-stone-600 leading-relaxed">
+              Yes! All Kova lids, straws, silicone gaskets, and powder-coated stainless steel vessels are top-rack dishwasher-safe. For our Cold Brew &amp; Tea Infuser Bottle, the borosilicate glass core and removable stainless filter are also top-rack dishwasher-safe.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="rounded-2xl bg-cream-50 border border-cream-200 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleFaq(1)"
+              aria-expanded="false"
+              class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-display font-bold text-base sm:text-lg text-espresso-900 hover:bg-cream-100/70 transition-colors cursor-pointer"
+            >
+              <span>Which Kova sizes fit standard car cup holders?</span>
+              <svg class="faq-chevron w-5 h-5 text-stone-500 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm sm:text-base text-stone-600 leading-relaxed">
+              Our <strong>24 oz Everyday Tumbler</strong>, <strong>16 oz Commuter Ceramic Mug</strong>, and <strong>20 oz Cold Brew &amp; Tea Infuser Bottle</strong> are all engineered with tapered bases (under 2.95 inches wide) to fit standard vehicle cup holders and treadmill pockets. The 32 oz Trail Bottle and 40 oz Desk Carafe feature wider bases for extra stability and capacity.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="rounded-2xl bg-cream-50 border border-cream-200 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleFaq(2)"
+              aria-expanded="false"
+              class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-display font-bold text-base sm:text-lg text-espresso-900 hover:bg-cream-100/70 transition-colors cursor-pointer"
+            >
+              <span>What does the Lifetime Guarantee cover, and can I buy replacement lids?</span>
+              <svg class="faq-chevron w-5 h-5 text-stone-500 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm sm:text-base text-stone-600 leading-relaxed">
+              Every Kova vessel is backed by our Lifetime Guarantee against vacuum insulation failure, manufacturing defects, and structural leaks. If you ever misplace a lid or want fresh silicone gaskets after years of heavy use, affordable replacement lid kits are always available in our Customer Care portal.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="rounded-2xl bg-cream-50 border border-cream-200 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleFaq(3)"
+              aria-expanded="false"
+              class="faq-btn w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-display font-bold text-base sm:text-lg text-espresso-900 hover:bg-cream-100/70 transition-colors cursor-pointer"
+            >
+              <span>How does the 30-day everyday trial &amp; free shipping work?</span>
+              <svg class="faq-chevron w-5 h-5 text-stone-500 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm sm:text-base text-stone-600 leading-relaxed">
+              Orders over $50 qualify automatically for free standard shipping (2–4 business days). Plus, put your Kova through your real daily routine for 30 days—if it doesn’t become your go-to bottle or mug, return it for a full refund with prepaid return shipping.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 8. MULTI-COLUMN COMPANY FOOTER                                        -->
+  <!-- ===================================================================== -->
+  <footer class="bg-cream-100 border-t border-cream-200 text-stone-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        
+        <!-- Column 1: Brand & Socials (4 cols) -->
+        <div class="sm:col-span-2 lg:col-span-4 space-y-4">
+          <a href="#" class="inline-flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-espresso-900 text-cream-50 flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 6h10l-1 13a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2L7 6z" />
+                <path d="M9 3h6v3H9z" />
+              </svg>
+            </div>
+            <span class="font-display text-xl font-extrabold tracking-tight text-espresso-900">Kova</span>
+          </a>
+          <p class="text-sm text-stone-600 leading-relaxed max-w-sm">
+            Thoughtfully engineered reusable drinkware crafted from 90% recycled stainless steel and ceramic—built to elevate every sip from morning coffee to evening workouts.
+          </p>
+          <!-- Social Links -->
+          <div class="flex items-center gap-3 pt-1">
+            <a href="#instagram" aria-label="Kova on Instagram" class="w-9 h-9 rounded-xl bg-white border border-cream-200 hover:border-espresso-900 text-espresso-900 flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a href="#tiktok" aria-label="Kova on TikTok" class="w-9 h-9 rounded-xl bg-white border border-cream-200 hover:border-espresso-900 text-espresso-900 flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+              </svg>
+            </a>
+            <a href="#youtube" aria-label="Kova on YouTube" class="w-9 h-9 rounded-xl bg-white border border-cream-200 hover:border-espresso-900 text-espresso-900 flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="4" />
+                <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Shop Products (2 cols) -->
+        <div class="lg:col-span-2">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-espresso-900 mb-4">Shop Products</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#lineup" onclick="filterCatalog('tumblers')" class="hover:text-terracotta-500 transition-colors">Everyday Tumbler (24 oz)</a></li>
+            <li><a href="#lineup" onclick="filterCatalog('coffee')" class="hover:text-terracotta-500 transition-colors">Commuter Ceramic Mug</a></li>
+            <li><a href="#lineup" onclick="filterCatalog('tumblers')" class="hover:text-terracotta-500 transition-colors">Trail &amp; Gym Bottle (32 oz)</a></li>
+            <li><a href="#lineup" onclick="filterCatalog('tumblers')" class="hover:text-terracotta-500 transition-colors">Desk Carafe (40 oz)</a></li>
+            <li><a href="#lineup" onclick="filterCatalog('coffee')" class="hover:text-terracotta-500 transition-colors">Cold Brew Infuser</a></li>
+            <li><a href="#lineup" onclick="filterCatalog('bundles')" class="hover:text-terracotta-500 transition-colors">Hydration Duo Bundle</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Customer Care (2 cols) -->
+        <div class="lg:col-span-2">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-espresso-900 mb-4">Customer Care</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#faq" class="hover:text-terracotta-500 transition-colors">Care &amp; Cleaning Guide</a></li>
+            <li><a href="#faq" class="hover:text-terracotta-500 transition-colors">Lifetime Guarantee</a></li>
+            <li><a href="#faq" class="hover:text-terracotta-500 transition-colors">Replacement Lids &amp; Seals</a></li>
+            <li><a href="#faq" class="hover:text-terracotta-500 transition-colors">30-Day Trial &amp; Returns</a></li>
+            <li><a href="#story" class="hover:text-terracotta-500 transition-colors">Sustainability Report</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Newsletter Signup (4 cols) -->
+        <div class="sm:col-span-2 lg:col-span-4">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-espresso-900 mb-3">Join the Daily Ritual</h3>
+          <p class="text-sm text-stone-600 mb-4">
+            Get 10% off your first Kova order plus early access to limited seasonal colorways.
+          </p>
+          <form id="newsletter-form" onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-2.5">
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input
+              id="newsletter-email"
+              type="email"
+              required
+              placeholder="you@example.com"
+              class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm text-espresso-900 placeholder:text-stone-400 focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20"
+            />
+            <button
+              type="submit"
+              class="px-5 py-3 rounded-xl bg-espresso-900 hover:bg-terracotta-500 text-white text-sm font-semibold transition-colors shrink-0 cursor-pointer"
+            >
+              Subscribe
+            </button>
+          </form>
+          <p id="newsletter-feedback" class="hidden mt-2.5 text-xs font-semibold text-sage-600">
+            Welcome to Kova! Apply code KOVA10 at checkout for 10% off.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright & Policy Links -->
+      <div class="mt-12 pt-8 border-t border-cream-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-stone-500">
+        <p>&copy; 2026 Kova Drinkware Co. All rights reserved.</p>
+        <div class="flex flex-wrap items-center justify-center gap-6">
+          <a href="#privacy" class="hover:text-espresso-900 transition-colors">Privacy Policy</a>
+          <a href="#terms" class="hover:text-espresso-900 transition-colors">Terms of Service</a>
+          <a href="#shipping" class="hover:text-espresso-900 transition-colors">Shipping Policy</a>
+          <a href="#accessibility" class="hover:text-espresso-900 transition-colors">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE SLIDE-OUT SHOPPING BAG DRAWER                             -->
+  <!-- ===================================================================== -->
+  <div id="cart-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 bg-espresso-900/45 backdrop-blur-xs hidden transition-opacity"></div>
+
+  <aside
+    id="cart-drawer"
+    aria-label="Shopping Bag"
+    class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-cream-50 shadow-2xl border-l border-cream-200 flex flex-col translate-x-full transition-transform duration-300 ease-out"
+  >
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 bg-white border-b border-cream-200 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <h2 class="font-display text-lg font-extrabold text-espresso-900">Your Bag</h2>
+        <span id="drawer-item-count" class="px-2.5 py-0.5 rounded-full bg-cream-100 text-espresso-900 text-xs font-bold">0 items</span>
+      </div>
+      <button
+        type="button"
+        onclick="toggleCartDrawer(false)"
+        aria-label="Close shopping bag"
+        class="p-2 rounded-xl text-stone-500 hover:text-espresso-900 hover:bg-cream-100 transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress Bar ($50 threshold) -->
+    <div class="px-6 py-3.5 bg-cream-100 border-b border-cream-200">
+      <p id="shipping-progress-text" class="text-xs font-semibold text-espresso-900 mb-2">
+        Add $50 more to unlock Free Standard Shipping!
+      </p>
+      <div class="w-full h-2 rounded-full bg-cream-200 overflow-hidden">
+        <div id="shipping-progress-bar" class="h-full bg-sage-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto cart-scroll p-6 space-y-4">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Drawer Footer / Subtotal & Checkout -->
+    <div id="cart-footer" class="p-6 bg-white border-t border-cream-200 space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex items-center justify-between text-stone-600">
+          <span>Shipping</span>
+          <span id="cart-shipping-cost" class="font-semibold text-espresso-900">$5.00</span>
+        </div>
+        <div class="flex items-center justify-between text-base font-bold text-espresso-900 pt-1">
+          <span>Estimated Total</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+      </div>
+
+      <button
+        id="checkout-btn"
+        type="button"
+        onclick="handleCheckout()"
+        class="w-full py-3.5 px-6 rounded-2xl bg-espresso-900 hover:bg-terracotta-500 disabled:bg-stone-300 disabled:cursor-not-allowed text-white font-semibold text-sm sm:text-base shadow-md transition-colors cursor-pointer"
+      >
+        Proceed to Checkout
+      </button>
+      <p id="checkout-confirmation" class="hidden text-center text-xs font-semibold text-sage-600 bg-sage-500/10 py-2.5 px-3 rounded-xl">
+        Order preview confirmed! Thank you for shopping with Kova.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Non-Blocking Toast Notification -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 max-w-sm bg-espresso-900 text-cream-50 px-4 py-3.5 rounded-2xl shadow-2xl border border-stone-700 flex items-center justify-between gap-3 translate-y-24 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <div class="flex items-center gap-2.5">
+      <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-sage-500 shrink-0"></span>
+      <p id="toast-message" class="text-sm font-medium">Added to bag</p>
+    </div>
+    <button
+      type="button"
+      onclick="closeToast()"
+      aria-label="Dismiss notification"
+      class="text-stone-400 hover:text-white p-1 rounded-lg transition-colors"
+    >
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT: CATALOG, SWATCHES, CART DRAWER & FAQ              -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. PRODUCT CATALOG DATA (6 Distinct Everyday Drinkware Items)
+    const PRODUCTS = [
+      {
+        id: 'everyday-tumbler',
+        name: 'Kova Everyday Tumbler',
+        capacity: '24 oz',
+        price: 34,
+        category: 'tumblers',
+        bestSeller: true,
+        badge: 'Best Seller',
+        badgeStyle: 'bg-espresso-900 text-cream-50',
+        rating: '4.9',
+        reviews: '2,840',
+        description: 'Insulated flip-straw & sip tumbler with a tapered cup-holder base and leak-resistant lid.',
+        svgType: 'tumbler',
+        colors: [
+          { name: 'Sage Green', hex: '#4A6B5D' },
+          { name: 'Terracotta Clay', hex: '#C85A32' },
+          { name: 'Midnight Slate', hex: '#283544' },
+          { name: 'Sand Cream', hex: '#E5DDD0' }
+        ]
+      },
+      {
+        id: 'commuter-mug',
+        name: 'Kova Commuter Ceramic Mug',
+        capacity: '16 oz',
+        price: 28,
+        category: 'coffee',
+        bestSeller: true,
+        badge: 'Best Seller',
+        badgeStyle: 'bg-espresso-900 text-cream-50',
+        rating: '4.9',
+        reviews: '1,620',
+        description: 'Ceramic-lined travel coffee mug with a 360° splash-guard lid for pure café flavor on the go.',
+        svgType: 'mug',
+        colors: [
+          { name: 'Terracotta Clay', hex: '#C85A32' },
+          { name: 'Sand Cream', hex: '#E5DDD0' },
+          { name: 'Espresso Roast', hex: '#3A2E28' },
+          { name: 'Sage Green', hex: '#4A6B5D' }
+        ]
+      },
+      {
+        id: 'trail-bottle',
+        name: 'Kova Trail & Gym Bottle',
+        capacity: '32 oz',
+        price: 38,
+        category: 'tumblers',
+        bestSeller: true,
+        badge: 'Gym Favorite',
+        badgeStyle: 'bg-sage-500 text-white',
+        rating: '4.8',
+        reviews: '1,190',
+        description: 'Wide-mouth insulated sports bottle with a flexible carry loop and rugged powder-coat grip.',
+        svgType: 'bottle',
+        colors: [
+          { name: 'Midnight Slate', hex: '#283544' },
+          { name: 'Sage Green', hex: '#4A6B5D' },
+          { name: 'Terracotta Clay', hex: '#C85A32' }
+        ]
+      },
+      {
+        id: 'desk-carafe',
+        name: 'Kova Desk Carafe & Pitcher',
+        capacity: '40 oz',
+        price: 44,
+        category: 'tumblers',
+        bestSeller: false,
+        badge: 'New',
+        badgeStyle: 'bg-terracotta-500 text-white',
+        rating: '4.9',
+        reviews: '410',
+        description: 'Double-wall insulated home & office hydration pitcher with one-hand thumb-press pour spout.',
+        svgType: 'carafe',
+        colors: [
+          { name: 'Sand Cream', hex: '#E5DDD0' },
+          { name: 'Sage Green', hex: '#4A6B5D' },
+          { name: 'Midnight Slate', hex: '#283544' }
+        ]
+      },
+      {
+        id: 'cold-brew-infuser',
+        name: 'Kova Cold Brew & Tea Infuser Bottle',
+        capacity: '20 oz',
+        price: 32,
+        category: 'coffee',
+        bestSeller: false,
+        badge: 'New',
+        badgeStyle: 'bg-terracotta-500 text-white',
+        rating: '4.8',
+        reviews: '530',
+        description: 'Borosilicate glass core wrapped in a protective steel sleeve with a fine-mesh removable steep filter.',
+        svgType: 'infuser',
+        colors: [
+          { name: 'Sage Green', hex: '#4A6B5D' },
+          { name: 'Terracotta Clay', hex: '#C85A32' },
+          { name: 'Sand Cream', hex: '#E5DDD0' }
+        ]
+      },
+      {
+        id: 'hydration-duo-bundle',
+        name: 'The Daily Hydration Duo Bundle',
+        capacity: '24 oz + 16 oz',
+        price: 52,
+        originalPrice: 62,
+        category: 'bundles',
+        bestSeller: true,
+        badge: 'Save 18% • Best Value',
+        badgeStyle: 'bg-terracotta-500 text-white',
+        rating: '5.0',
+        reviews: '890',
+        description: 'Pair our 24 oz Everyday Tumbler with the 16 oz Commuter Ceramic Mug and save $10 instantly.',
+        svgType: 'bundle',
+        colors: [
+          { name: 'Sage & Sand Pair', hex: '#4A6B5D' },
+          { name: 'Terracotta & Slate Pair', hex: '#C85A32' }
+        ]
+      }
+    ];
+
+    // Track chosen color index per product card
+    const selectedProductColors = {};
+    PRODUCTS.forEach((p) => { selectedProductColors[p.id] = 0; });
+
+    // Custom Inline SVG Generator for each Product Type
+    function getProductSVG(type, hex) {
+      const darkLogo = hex === '#E5DDD0' ? '#1C1917' : '#FFFFFF';
+      if (type === 'tumbler') {
+        return `
+          <svg class="w-36 h-48 mx-auto drop-shadow-sm" viewBox="0 0 180 240" fill="none">
+            <path d="M122 24H134C140 24 145 29 145 35V54C145 60 140 65 134 65H126" stroke="#292524" stroke-width="6" stroke-linecap="round"/>
+            <rect x="64" y="12" width="52" height="16" rx="6" fill="#1C1917"/>
+            <rect x="46" y="25" width="88" height="22" rx="8" fill="#292524"/>
+            <rect x="48" y="47" width="84" height="7" fill="#D1D5DB"/>
+            <path d="M46 54H134L130 168C129.5 177 126 184 124 192L122 220C121.5 226 116 230 110 230H70C64 230 58.5 226 58 220L56 192C54 184 50.5 177 50 168L46 54Z" fill="${hex}" class="bottle-transition"/>
+            <text x="90" y="206" text-anchor="middle" fill="${darkLogo}" fill-opacity="0.7" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="10" letter-spacing="2.5">KOVA</text>
+          </svg>`;
+      }
+      if (type === 'mug') {
+        return `
+          <svg class="w-36 h-48 mx-auto drop-shadow-sm" viewBox="0 0 180 240" fill="none">
+            <rect x="44" y="48" width="92" height="18" rx="7" fill="#292524"/>
+            <rect x="46" y="66" width="88" height="6" fill="#E5E7EB"/>
+            <path d="M44 72H136L131 198C130.5 208 122 216 112 216H68C58 216 49.5 208 49 198L44 72Z" fill="${hex}" class="bottle-transition"/>
+            <rect x="48" y="204" width="84" height="12" rx="6" fill="#1C1917" fill-opacity="0.85"/>
+            <text x="90" y="185" text-anchor="middle" fill="${darkLogo}" fill-opacity="0.7" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="10" letter-spacing="2.5">KOVA</text>
+          </svg>`;
+      }
+      if (type === 'bottle') {
+        return `
+          <svg class="w-36 h-48 mx-auto drop-shadow-sm" viewBox="0 0 180 240" fill="none">
+            <path d="M68 18C68 11 112 11 112 18V28H68V18Z" stroke="#292524" stroke-width="5" fill="none"/>
+            <rect x="62" y="26" width="56" height="22" rx="7" fill="#1C1917"/>
+            <rect x="65" y="48" width="50" height="7" fill="#D1D5DB"/>
+            <path d="M44 70C44 60 54 55 65 55H115C126 55 136 60 136 70V212C136 222 128 230 118 230H62C52 230 44 222 44 212V70Z" fill="${hex}" class="bottle-transition"/>
+            <text x="90" y="204" text-anchor="middle" fill="${darkLogo}" fill-opacity="0.7" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="10" letter-spacing="2.5">KOVA</text>
+          </svg>`;
+      }
+      if (type === 'carafe') {
+        return `
+          <svg class="w-36 h-48 mx-auto drop-shadow-sm" viewBox="0 0 180 240" fill="none">
+            <path d="M132 64H148C156 64 162 70 162 78V154C162 162 156 168 148 168H134" stroke="#292524" stroke-width="8" stroke-linecap="round"/>
+            <path d="M42 42L56 34H126V50H48L42 42Z" fill="#1C1917"/>
+            <rect x="46" y="50" width="88" height="166" rx="16" fill="${hex}" class="bottle-transition"/>
+            <text x="90" y="194" text-anchor="middle" fill="${darkLogo}" fill-opacity="0.7" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="10" letter-spacing="2.5">KOVA</text>
+          </svg>`;
+      }
+      if (type === 'infuser') {
+        return `
+          <svg class="w-36 h-48 mx-auto drop-shadow-sm" viewBox="0 0 180 240" fill="none">
+            <rect x="60" y="22" width="60" height="22" rx="7" fill="#292524"/>
+            <rect x="52" y="44" width="76" height="176" rx="16" fill="#E0F2FE" fill-opacity="0.7" stroke="#CBD5E1" stroke-width="2"/>
+            <!-- Stainless Mesh Tea/Coffee Infuser Basket -->
+            <rect x="68" y="46" width="44" height="84" rx="8" fill="#94A3B8" fill-opacity="0.55" stroke="#64748B" stroke-dasharray="3 2"/>
+            <!-- Protective Silicone/Steel Sleeve -->
+            <rect x="52" y="132" width="76" height="88" rx="14" fill="${hex}" class="bottle-transition"/>
+            <text x="90" y="196" text-anchor="middle" fill="${darkLogo}" fill-opacity="0.75" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="10" letter-spacing="2.5">KOVA</text>
+          </svg>`;
+      }
+      // Bundle: 24 oz Tumbler + 16 oz Commuter Mug side by side
+      return `
+        <svg class="w-44 h-48 mx-auto drop-shadow-sm" viewBox="0 0 220 240" fill="none">
+          <!-- Left: 24 oz Tumbler -->
+          <rect x="38" y="20" width="44" height="14" rx="5" fill="#1C1917"/>
+          <rect x="26" y="32" width="68" height="18" rx="6" fill="#292524"/>
+          <path d="M26 50H94L90 162L86 214C85.5 220 81 224 75 224H45C39 224 34.5 220 34 214L30 162L26 50Z" fill="${hex}" class="bottle-transition"/>
+          <text x="60" y="202" text-anchor="middle" fill="${darkLogo}" fill-opacity="0.75" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8" letter-spacing="2">KOVA</text>
+          <!-- Right: 16 oz Commuter Mug -->
+          <rect x="114" y="74" width="76" height="16" rx="6" fill="#292524"/>
+          <path d="M114 90H190L186 208C185.5 217 178 224 169 224H135C126 224 118.5 217 118 208L114 90Z" fill="#E5DDD0"/>
+          <text x="152" y="202" text-anchor="middle" fill="#1C1917" fill-opacity="0.7" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8" letter-spacing="2">KOVA</text>
+        </svg>`;
+    }
+
+    // Render Product Catalog Cards
+    let activeCategory = 'all';
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      const filtered = PRODUCTS.filter((item) => {
+        if (activeCategory === 'all') return true;
+        if (activeCategory === 'bestsellers') return item.bestSeller;
+        return item.category === activeCategory;
+      });
+
+      grid.innerHTML = filtered.map((product) => {
+        const chosenIdx = selectedProductColors[product.id] || 0;
+        const activeColor = product.colors[chosenIdx];
+
+        const swatchesHTML = product.colors.map((c, idx) => {
+          const isSelected = idx === chosenIdx;
+          return `
+            <button
+              type="button"
+              aria-label="${c.name}"
+              onclick="selectProductSwatch('${product.id}', ${idx})"
+              style="background-color: ${c.hex};"
+              class="w-6 h-6 rounded-full transition-all cursor-pointer ${isSelected ? 'ring-2 ring-offset-2 ring-espresso-900 scale-110' : 'ring-1 ring-stone-300 hover:scale-105'}"
+            ></button>
+          `;
+        }).join('');
+
+        return `
+          <article class="rounded-3xl bg-cream-50 border border-cream-200 p-6 flex flex-col justify-between hover:bg-white hover:shadow-xl hover:shadow-stone-900/5 hover:-translate-y-1 transition-all duration-300">
+            <div>
+              <!-- Top Badge & Rating -->
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wide ${product.badgeStyle}">
+                  ${product.badge}
+                </span>
+                <span class="text-xs font-semibold text-stone-600 flex items-center gap-1">
+                  <span class="text-amber-500">&#9733;</span> ${product.rating} (${product.reviews})
+                </span>
+              </div>
+
+              <!-- Custom Product Illustration Canvas -->
+              <div class="rounded-2xl bg-cream-100/80 border border-cream-200/70 py-5 px-4 mb-5 flex items-center justify-center">
+                ${getProductSVG(product.svgType, activeColor.hex)}
+              </div>
+
+              <!-- Swatch Row & Selected Color Name -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  ${swatchesHTML}
+                </div>
+                <span class="text-xs font-medium text-stone-500">${activeColor.name}</span>
+              </div>
+
+              <!-- Title, Capacity & Description -->
+              <div class="flex items-baseline justify-between gap-2 mb-1.5">
+                <h3 class="font-display text-lg font-bold text-espresso-900 leading-snug">
+                  ${product.name}
+                </h3>
+                <span class="text-xs font-bold text-stone-500 shrink-0">${product.capacity}</span>
+              </div>
+              <p class="text-sm text-stone-600 leading-relaxed mb-6">
+                ${product.description}
+              </p>
+            </div>
+
+            <!-- Price & Add to Bag CTA -->
+            <div class="pt-4 border-t border-cream-200 flex items-center justify-between gap-3">
+              <div class="flex items-baseline gap-2">
+                <span class="font-display text-xl font-extrabold text-espresso-900">$${product.price}</span>
+                ${product.originalPrice ? `<span class="text-sm text-stone-400 line-through">$${product.originalPrice}</span>` : ''}
+              </div>
+
+              <button
+                type="button"
+                onclick="addProductToCart('${product.id}')"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-espresso-900 hover:bg-terracotta-500 text-white text-sm font-semibold transition-colors cursor-pointer"
+              >
+                <span>Add to Bag</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterCatalog(category) {
+      activeCategory = category;
+      document.querySelectorAll('.catalog-tab').forEach((tab) => {
+        const isMatch = tab.getAttribute('data-filter') === category;
+        tab.classList.toggle('bg-espresso-900', isMatch);
+        tab.classList.toggle('text-cream-50', isMatch);
+        tab.classList.toggle('bg-cream-100', !isMatch);
+        tab.classList.toggle('text-stone-700', !isMatch);
+      });
+      renderCatalog();
+    }
+
+    function selectProductSwatch(productId, colorIndex) {
+      selectedProductColors[productId] = colorIndex;
+      renderCatalog();
+    }
+
+    // 2. HERO INTERACTIVE TUMBLER SWITCHER
+    let heroSelection = { name: 'Sage Green', hex: '#4A6B5D' };
+
+    function selectHeroColor(btn) {
+      const hex = btn.getAttribute('data-color');
+      const name = btn.getAttribute('data-name');
+      const logo = btn.getAttribute('data-logo');
+
+      heroSelection = { name, hex };
+
+      document.getElementById('hero-tumbler-body').setAttribute('fill', hex);
+      document.getElementById('hero-tumbler-logo').setAttribute('fill', logo);
+      document.getElementById('hero-finish-label').textContent = name;
+      document.getElementById('hero-finish-dot').style.backgroundColor = hex;
+
+      document.querySelectorAll('.hero-swatch').forEach((swatch) => {
+        swatch.setAttribute('aria-checked', 'false');
+        swatch.classList.remove('ring-2', 'ring-offset-2', 'ring-espresso-900', 'scale-110');
+        swatch.classList.add('ring-1', 'ring-stone-300');
+      });
+      btn.setAttribute('aria-checked', 'true');
+      btn.classList.remove('ring-1', 'ring-stone-300');
+      btn.classList.add('ring-2', 'ring-offset-2', 'ring-espresso-900', 'scale-110');
+    }
+
+    function addHeroTumblerToCart() {
+      addItemToCart({
+        key: `everyday-tumbler-${heroSelection.name}`,
+        name: 'Kova Everyday Tumbler (24 oz)',
+        color: heroSelection.name,
+        hex: heroSelection.hex,
+        price: 34
+      });
+    }
+
+    // 3. INTERACTIVE SLIDE-OUT SHOPPING BAG STATE
+    let cart = [];
+
+    function addProductToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      const colorObj = product.colors[selectedProductColors[productId] || 0];
+
+      addItemToCart({
+        key: `${product.id}-${colorObj.name}`,
+        name: `${product.name} (${product.capacity})`,
+        color: colorObj.name,
+        hex: colorObj.hex,
+        price: product.price
+      });
+    }
+
+    function addItemToCart(item) {
+      const existing = cart.find((c) => c.key === item.key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      document.getElementById('checkout-confirmation').classList.add('hidden');
+      renderCart();
+      openToast(`Added ${item.name} — ${item.color}`, item.hex);
+    }
+
+    function updateCartQty(key, delta) {
+      const idx = cart.findIndex((c) => c.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const freeShipThreshold = 50;
+      const unlockedFreeShipping = subtotal >= freeShipThreshold;
+      const shippingCost = totalItems === 0 || unlockedFreeShipping ? 0 : 5;
+
+      // Update Header Badge & Drawer Count
+      document.getElementById('header-cart-badge').textContent = totalItems;
+      document.getElementById('drawer-item-count').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'}`;
+
+      // Update Free Shipping Progress Bar
+      const progressPct = Math.min(100, Math.round((subtotal / freeShipThreshold) * 100));
+      document.getElementById('shipping-progress-bar').style.width = `${progressPct}%`;
+      const progressText = document.getElementById('shipping-progress-text');
+      if (unlockedFreeShipping) {
+        progressText.textContent = 'You’ve unlocked Free Standard Shipping!';
+        progressText.classList.add('text-sage-600');
+      } else {
+        const remaining = freeShipThreshold - subtotal;
+        progressText.textContent = `Add $${remaining} more to unlock Free Standard Shipping!`;
+        progressText.classList.remove('text-sage-600');
+      }
+
+      // Render Line Items
+      const container = document.getElementById('cart-items-container');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      if (cart.length === 0) {
+        checkoutBtn.disabled = true;
+        container.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <div class="w-12 h-12 rounded-2xl bg-cream-100 text-stone-400 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="font-display font-bold text-espresso-900 mb-1">Your bag is currently empty</p>
+            <p class="text-sm text-stone-500 mb-5">Explore our everyday tumblers, ceramic mugs, and hydration bundles.</p>
+            <button
+              type="button"
+              onclick="toggleCartDrawer(false)"
+              class="px-5 py-2.5 rounded-xl bg-espresso-900 text-white text-sm font-semibold hover:bg-terracotta-500 transition-colors cursor-pointer"
+            >
+              Browse Lineup
+            </button>
+          </div>
+        `;
+      } else {
+        checkoutBtn.disabled = false;
+        container.innerHTML = cart.map((item) => `
+          <div class="rounded-2xl bg-white border border-cream-200 p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span style="background-color: ${item.hex};" class="w-10 h-10 rounded-xl shrink-0 border border-stone-200 shadow-inner"></span>
+              <div class="min-w-0">
+                <p class="font-display text-sm font-bold text-espresso-900 truncate">${item.name}</p>
+                <p class="text-xs text-stone-500">${item.color} &bull; $${item.price}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                aria-label="Decrease quantity"
+                onclick="updateCartQty('${item.key}', -1)"
+                class="w-7 h-7 rounded-lg bg-cream-100 hover:bg-cream-200 text-espresso-900 font-bold text-sm flex items-center justify-center cursor-pointer"
+              >&minus;</button>
+              <span class="w-5 text-center text-sm font-bold text-espresso-900">${item.qty}</span>
+              <button
+                type="button"
+                aria-label="Increase quantity"
+                onclick="updateCartQty('${item.key}', 1)"
+                class="w-7 h-7 rounded-lg bg-cream-100 hover:bg-cream-200 text-espresso-900 font-bold text-sm flex items-center justify-center cursor-pointer"
+              >+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('cart-shipping-cost').textContent = shippingCost === 0 ? 'FREE' : `$${shippingCost.toFixed(2)}`;
+      document.getElementById('cart-subtotal').textContent = `$${(subtotal + shippingCost).toFixed(2)}`;
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function handleCheckout() {
+      if (cart.length === 0) return;
+      document.getElementById('checkout-confirmation').classList.remove('hidden');
+      openToast('Order summary ready! Free 30-day everyday trial applied.', '#4A6B5D');
+    }
+
+    // 4. MOBILE MENU DRAWER
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-menu-open');
+    const iconClose = document.getElementById('icon-menu-close');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      const shouldOpen = forceClose ? false : !isOpen;
+      mobileMenu.classList.toggle('hidden', !shouldOpen);
+      iconOpen.classList.toggle('hidden', shouldOpen);
+      iconClose.classList.toggle('hidden', !shouldOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+
+    // 5. FAQ ACCORDION
+    function toggleFaq(index) {
+      const panels = document.querySelectorAll('.faq-panel');
+      const buttons = document.querySelectorAll('.faq-btn');
+      const chevrons = document.querySelectorAll('.faq-chevron');
+
+      panels.forEach((panel, i) => {
+        if (i === index) {
+          const isHidden = panel.classList.contains('hidden');
+          panel.classList.toggle('hidden', !isHidden);
+          buttons[i].setAttribute('aria-expanded', String(isHidden));
+          chevrons[i].classList.toggle('rotate-180', isHidden);
+        } else {
+          panel.classList.add('hidden');
+          buttons[i].setAttribute('aria-expanded', 'false');
+          chevrons[i].classList.remove('rotate-180');
+        }
+      });
+    }
+
+    // 6. NEWSLETTER & NON-BLOCKING TOAST
+    let toastTimer;
+    function openToast(msg, dotColor = '#4A6B5D') {
+      clearTimeout(toastTimer);
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      document.getElementById('toast-dot').style.backgroundColor = dotColor;
+      banner.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      toastTimer = setTimeout(closeToast, 3800);
+    }
+
+    function closeToast() {
+      document.getElementById('toast-banner').classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+    }
+
+    function handleNewsletter(event) {
+      event.preventDefault();
+      const input = document.getElementById('newsletter-email');
+      if (input.value.trim()) {
+        document.getElementById('newsletter-feedback').classList.remove('hidden');
+        input.value = '';
+        openToast('Subscribed! Use code KOVA10 at checkout.', '#C85A32');
+      }
+    }
+
+    // Initialize Catalog & Empty Cart on Load
+    renderCatalog();
+    renderCart();
+  </script>
+</body>
+</html>
